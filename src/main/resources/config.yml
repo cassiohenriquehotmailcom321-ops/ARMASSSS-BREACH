@@ -1,0 +1,83 @@
+# ===== Coração Primordial =====
+
+# Habilidade 1 - Eco Primordial (botão direito)
+eco-cooldown-seconds: 25
+ghost-teleport-damage-hearts: 1.5   # dano do Teleporte Fantasma, em corações
+eco-adaptation-seconds: 30          # duração da Adaptação (30% menos dano)
+eco-undead-seconds: 60              # quanto tempo a segunda chance do Morto-Vivo fica armada
+raven-mark-seconds: 20
+
+# Habilidade 2 - Fragmentação (Shift + botão direito)
+fragmentation-cooldown-seconds: 50
+fragmentation-duration-seconds: 20
+
+# Habilidade 4 - Clear (botão esquerdo, ou bater em alguém)
+clear-cooldown-seconds: 20
+clear-range: 14                  # alcance do cone (blocos)
+clear-angle-degrees: 70          # abertura do cone
+clear-mode: kill                 # kill = elimina quem está à frente | inventory = só esvazia o inventário
+
+# Passiva - invencibilidade
+invincible: true
+invincible-mode: inventory       # inventory = em qualquer lugar do inventário | hand = só segurando
+# (a invencibilidade é suspensa durante a contagem da Auto Repartição, para dar chance de interromper)
+
+# Habilidade 3 - Auto Repartição (tecla F)
+countdown-seconds: 10
+wave-max-radius: 100         # até onde a onda de explosões chega (blocos)
+wave-break-blocks: true      # a onda destrói blocos?
+rain-window-seconds: 90      # tempo para os fragmentos caírem enquanto os jogadores renascem
+kill-user: true              # true = todos morrem, inclusive quem usou; false = o usuário sobra com meio coração
+keep-inventory-on-collapse: true   # false = quem morre na explosão perde os itens
+auto-respawn: true           # quem morre na explosão renasce sozinho (sem clicar em Renascer)
+
+# Dono de cada fragmento: o fragmento cai do céu perto dele, automaticamente.
+# Formato:  nick: relíquia   (ghost, chameleon, raven, zombie, sentinel, vampire, paradox, specter)
+fragment-owners:
+  Arcanjo_unknown: vampire
+  LegendGG: ghost
+  Ykzinn_HD: zombie
+  TrackyGG_: chameleon
+  itsKnerr: raven
+  DekuBR: sentinel
+  Olapo: paradox
+  D0GAOBR: specter
+
+# Ritual de criação: junte as cabeças de TODOS os participantes (nicks em fragment-owners)
+# perto uma da outra e cai um raio e o Coração Primordial aparece.
+ritual:
+  enabled: true
+  radius: 8            # raio (blocos) em que as cabeças precisam estar
+  remove-heads: true   # as cabeças somem quando o raio cai
+  heart-mode: drop     # drop = Coração flutua no centro; give = vai direto pra quem colocou a última cabeça
+
+# Lança e Clava do Sentinela (/origem lanca, /origem clava, /origem sentinela = as duas)
+sentinela:
+  lanca:
+    dano: 7.0                      # dano extra do golpe normal (soma ao 1 base)
+    alcance-extra: 1.5             # blocos a mais de alcance
+    cravar-alcance: 30.0
+    cravar-dano: 8.0
+    cravar-segundos: 2             # tempo que o alvo fica preso
+    cravar-cooldown: 10            # se errar, a recarga é só 3 s
+    soberania-segundos: 4          # janela para receber o golpe e devolver
+    soberania-multiplicador: 1.5   # dano devolvido = dano recebido x isso
+    soberania-cooldown: 35
+    chuva-raio: 9.0
+    chuva-segundos: 6
+    chuva-dano: 5.0
+    chuva-cooldown: 50
+  clava:
+    visual: custom                 # custom = mace preta e dourada (resource pack) | mace = textura normal do Minecraft
+    dano: 10.0
+    pancada-raio: 8.0              # raio do puxão
+    pancada-dano: 7.0
+    pancada-cooldown: 14
+    adaptacao-segundos: 6
+    adaptacao-reducao: 0.5         # 0.5 = metade do dano; o resto fica guardado
+    adaptacao-max-dano: 24.0       # máximo devolvido na onda final
+    adaptacao-cooldown: 40
+    buraco-raio: 10.0
+    buraco-duracao: 20
+    buraco-dano-por-segundo: 2.0   # 2.0 = 1 coração por segundo, ignora armadura
+    buraco-cooldown: 60
